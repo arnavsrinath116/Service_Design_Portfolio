@@ -304,6 +304,12 @@
     steps: 47, pan: 8500,
   });
 
+  /* ---------- Personas: keep screen readers on the page that's showing ---------- */
+  document.addEventListener('deck:step', ({ detail: { slide: s, step: k } }) => {
+    if (!s.classList.contains('persona')) return;
+    $$('.pr-page', s).forEach(p => p.setAttribute('aria-hidden', String(+p.dataset.page !== k)));
+  });
+
   /* ---------- Lightbox with pan + zoom ---------- */
   const lb = { s: 1, x: 0, y: 0 };
   const lbView = $('#lbView');

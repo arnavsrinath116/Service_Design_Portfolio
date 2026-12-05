@@ -653,9 +653,9 @@ body.lb-open .lb-view { animation: zoom-in 450ms var(--ease-out) backwards; }
 .pr-meter[data-v="2"] i:nth-child(-n+2),
 .pr-meter[data-v="3"] i:nth-child(-n+3),
 .pr-meter[data-v="4"] i:nth-child(-n+4),
-.pr-meter[data-v="5"] i:nth-child(-n+5) { background: var(--blue); box-shadow: none; }
+.pr-meter[data-v="5"] i:nth-child(-n+5) { background: var(--dot, var(--blue)); box-shadow: none; }
 .pr-meter.is-hot i { box-shadow: inset 0 0 0 2px rgba(249,178,27,0.6); }
-.pr-meter.is-hot[data-v="4"] i:nth-child(-n+4) { background: var(--amber); box-shadow: none; }
+.pr-meter.is-hot { --dot: var(--amber); }
 .pr-meter i:nth-child(2) { --j: 1; } .pr-meter i:nth-child(3) { --j: 2; }
 .pr-meter i:nth-child(4) { --j: 3; } .pr-meter i:nth-child(5) { --j: 4; }
 .slide.is-active .pr-meter i {
@@ -666,3 +666,17 @@ body.lb-open .lb-view { animation: zoom-in 450ms var(--ease-out) backwards; }
 @keyframes pr-dot { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .pr-src { margin-top: auto; padding-top: 18px; font-size: 17px; color: var(--grey); }
+
+/* two persona pages on one slide: a click slides Neha out and Karan in */
+.pr-pages { position: relative; flex: 1; min-height: 0; }
+.pr-pages > .pr-page {
+  position: absolute; inset: 0;
+  transition: transform 800ms var(--ease-slide), opacity 450ms ease, visibility 0s linear 800ms;
+}
+.pr-page[data-page="1"] { transform: translateX(8%); opacity: 0; visibility: hidden; }
+.slide.s1 .pr-page[data-page="0"] { transform: translateX(-8%); opacity: 0; visibility: hidden; }
+.slide.s1 .pr-page[data-page="1"] {
+  transform: none; opacity: 1; visibility: visible;
+  transition: transform 900ms var(--ease-slide) 120ms, opacity 520ms ease 180ms, visibility 0s;
+}
+.slide.s1 .pr-page[data-page="0"] { transition: transform 700ms var(--ease-slide), opacity 320ms ease, visibility 0s linear 700ms; }
