@@ -256,6 +256,14 @@ body.is-fullscreen { --reserve: 0px; }
 .slide.is-active .shift-arrow .d2 { animation: draw-path 320ms var(--ease-out) both; animation-delay: 1500ms; }
 .shift-to { font-size: 68px; font-weight: 700; }
 
+/* ---------- Thank you ---------- */
+.thanks-h { font-size: 168px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.thanks-team {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  margin-top: 88px; font-size: 36px; font-weight: 600;
+}
+.thanks-team li + li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); margin: 0 32px; vertical-align: 0.2em; }
+
 /* ---------- Pictures ---------- */
 .pic {
   display: block;
