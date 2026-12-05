@@ -244,24 +244,17 @@ body.is-fullscreen { --reserve: 0px; }
 .quote figcaption { font-size: 30px; font-weight: 500; color: var(--grey-2); }
 
 /* ---------- Shift ---------- */
-.shift-from {
-  position: absolute; left: 120px; top: 300px; width: 900px;
-  font-size: 64px; font-weight: 700; color: var(--grey);
-}
-.shift-arrow {
-  position: absolute; top: 476px; left: 352px; width: 436px; height: 209px; overflow: visible;
-}
+.slide.shift { align-items: center; justify-content: center; gap: 48px; text-align: center; }
+.shift-from { font-size: 64px; font-weight: 700; color: var(--grey); }
+.shift-arrow { width: 120px; height: 200px; overflow: visible; flex: none; }
 .shift-arrow path {
-  fill: none; stroke: var(--amber); stroke-width: 26;
+  fill: none; stroke: var(--blue); stroke-width: 16;
   stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 0;
 }
 .slide.is-active .shift-arrow .d1 { animation: draw-path 900ms cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: 650ms; }
 .slide.is-active .shift-arrow .d2 { animation: draw-path 320ms var(--ease-out) both; animation-delay: 1500ms; }
-.shift-to {
-  position: absolute; left: 860px; top: 540px; width: 1000px;
-  font-size: 68px; font-weight: 700;
-}
+.shift-to { font-size: 68px; font-weight: 700; }
 
 /* ---------- Pictures ---------- */
 .pic {
