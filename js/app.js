@@ -296,12 +296,12 @@
     focus: [5746, 11114, 7266, 11663],
     steps: 62, pan: 8000,
   });
-  // slide 8, desired: 47 steps; zoom into the new first phase, Prepare All Year, down to its emotion curve
+  // slide 8, desired: 46 steps; zoom into the new first phase, Prepare All Year, down to its emotion curve
   journeyMap($('.slide.journey-new'), {
-    ex: { w: 25537, h: 2121, scale: 1.35, pad: 130, ox: 40893, oy: 12312 },
-    zoom: [40900, 12290, 43320, 13630],   // the phase, its row labels and its stretch of the emotion curve
-    focus: [40912, 12298, 43294, 13624],
-    steps: 47, pan: 8500,
+    ex: { w: 25021, h: 2121, scale: 1.35, pad: 130, ox: 40893, oy: 12312 },
+    zoom: [40900, 12290, 42936, 13630],   // the phase, its row labels and its stretch of the emotion curve
+    focus: [40912, 12298, 42910, 13624],
+    steps: 46, pan: 8500,
   });
 
   /* ---------- Personas: keep screen readers on the page that's showing ---------- */
