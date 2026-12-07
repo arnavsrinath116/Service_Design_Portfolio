@@ -227,6 +227,14 @@
       width: `${g0.bx(FOCUS[2]) - g0.bx(FOCUS[0])}px`, height: `${g0.by(FOCUS[3]) - g0.by(FOCUS[1])}px`,
     });
 
+    // The map must be decoded before it moves: a huge image that isn't ready paints blank
+    // for the whole travel. Decode every tile now, and check again on each entry (the
+    // browser may have dropped them from memory since).
+    const imgs = $$('img', track);
+    const decodeAll = () => Promise.all(imgs.map(i => i.decode().catch(() => {})));
+    decodeAll();
+    let entry = 0; // bumps on every step event, so a late decode never starts a stale travel
+
     const stop = () => { if (anim) anim.cancel(); anim = null; cancelAnimationFrame(raf); clearTimeout(timer); };
     // When a move ends, bake the final transform into the element and drop the animation.
     // Chrome keeps a finished animation's layer at the resolution it started with (blurry
@@ -234,7 +242,8 @@
     const settle = a => {
       a.onfinish = () => {
         if (anim !== a) return;
-        a.commitStyles(); a.cancel(); anim = null;
+        track.style.transform = getComputedStyle(track).transform; // same as commitStyles(), but never throws
+        a.cancel(); anim = null;
       };
       return a;
     };
@@ -255,12 +264,24 @@
       raf = requestAnimationFrame(tick);
     };
 
-    function travel() {
+    // Show the whole map as a still strip, wait until every tile is decoded (at most 4 s,
+    // so it always starts), then travel. Time spent waiting comes off the opening hold.
+    function enter() {
+      const my = entry, t0 = performance.now();
+      stop();
+      counter.textContent = 0;
+      if (reduceMotion) { hold(geo().end); counter.textContent = STEPS; return; }
+      hold(geo().fit);
+      Promise.race([decodeAll(), new Promise(r => setTimeout(r, 4000))]).then(() => {
+        if (my === entry) travel(performance.now() - t0);
+      });
+    }
+
+    function travel(waited = 0) {
       const g = geo();
       stop();
       counter.textContent = 0;
-      if (reduceMotion) { hold(g.end); counter.textContent = STEPS; return; }
-      const HOLD = 1400, GROW = 1300, T = HOLD + GROW + PAN;
+      const HOLD = Math.max(300, 1400 - waited), GROW = 1300, T = HOLD + GROW + PAN;
       anim = settle(track.animate([
         { transform: tf(g.fit), offset: 0 },
         { transform: tf(g.fit), offset: HOLD / T, easing: EASE },
@@ -271,6 +292,7 @@
     }
 
     document.addEventListener('deck:step', ({ detail: { slide: s, step: k, entered } }) => {
+      entry++;
       if (s !== slide) {
         // let the slide finish leaving before resetting, so it never jumps on the way out
         if (shown) { shown = false; clearTimeout(timer); timer = setTimeout(() => { stop(); track.style.transform = ''; }, 900); }
@@ -279,7 +301,7 @@
       const g = geo();
       if (entered || !shown) {
         shown = true;
-        if (k === 0) travel(); else { hold(g.zoom); counter.textContent = STEPS; }
+        if (k === 0) enter(); else { hold(g.zoom); counter.textContent = STEPS; }
       } else if (k === 1) {
         reduceMotion ? hold(g.zoom) : moveTo(g.zoom, 1900);
       } else {
