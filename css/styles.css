@@ -668,7 +668,7 @@ body.lb-open .lb-view { animation: zoom-in 450ms var(--ease-out) backwards; }
 
 .pr-src { margin-top: auto; padding-top: 18px; font-size: 17px; color: var(--grey); }
 
-/* two persona pages on one slide: a click slides Neha out and Karan in */
+/* two persona pages on one slide: a click slides Karan out and Neha in */
 .pr-pages { position: relative; flex: 1; min-height: 0; }
 .pr-pages > .pr-page {
   position: absolute; inset: 0;
